@@ -58,6 +58,28 @@ const server = http.createServer(function (req, res) {
 
 
     }
+    else if (page === '/img/coinFlipping.gif') {
+    fs.readFile('img/coinFlipping.gif', function(err, data) {
+        if (err) {
+            res.writeHead(404);
+            return res.end('GIF not found');
+        }
+
+        res.writeHead(200, {'Content-Type': 'image/gif'});
+        res.end(data);
+    });
+}
+else if (page === '/img/coinFlipImg.jpg') {
+    fs.readFile('img/coinFlipImg.jpg', function(err, data) {
+        if (err) {
+            res.writeHead(404);
+            return res.end('Image not found');
+        }
+
+        res.writeHead(200, {'Content-Type': 'image/jpeg'});
+        res.end(data);
+    });
+}
     else {
     res.writeHead(404);
     res.end('Page not found');
